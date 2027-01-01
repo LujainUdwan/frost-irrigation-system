@@ -70,4 +70,9 @@ class Field extends Model
     {
         return $this->hasMany(NdviObservation::class);
     }
+
+    public function waterBalanceDaily(): HasMany
+    {
+        return $this->hasMany(WaterBalanceDaily::class);
+    }
 }
