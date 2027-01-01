@@ -75,4 +75,14 @@ class Field extends Model
     {
         return $this->hasMany(WaterBalanceDaily::class);
     }
+
+    public function irrigationRecommendations(): HasMany
+    {
+        return $this->hasMany(IrrigationRecommendation::class);
+    }
+
+    public function irrigationEvents(): HasMany
+    {
+        return $this->hasMany(IrrigationEvent::class);
+    }
 }
