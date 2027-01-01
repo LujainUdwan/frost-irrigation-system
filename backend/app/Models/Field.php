@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Field extends Model
 {
@@ -46,5 +48,26 @@ class Field extends Model
     public function farm(): BelongsTo
     {
         return $this->belongsTo(Farm::class);
+    }
+
+    public function soilProfile(): HasOne
+    {
+        return $this->hasOne(SoilProfile::class);
+    }
+
+    public function cropSeasons(): HasMany
+    {
+        return $this->hasMany(CropSeason::class);
+    }
+
+    // The current season is the one that is not harvested yet
+    public function currentSeason(): HasOne
+    {
+        return $this->hasOne(CropSeason::class)->whereNull('harvest_date');
+    }
+
+    public function ndviObservations(): HasMany
+    {
+        return $this->hasMany(NdviObservation::class);
     }
 }

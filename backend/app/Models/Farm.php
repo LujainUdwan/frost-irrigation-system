@@ -34,4 +34,9 @@ class Farm extends Model
     {
         return $this->hasMany(Field::class);
     }
+
+    public function weatherDaily(): HasMany
+    {
+        return $this->hasMany(WeatherDaily::class);
+    }
 }
