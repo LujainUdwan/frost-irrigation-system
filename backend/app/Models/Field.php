@@ -85,4 +85,9 @@ class Field extends Model
     {
         return $this->hasMany(IrrigationEvent::class);
     }
+
+    public function frostForecasts(): HasMany
+    {
+        return $this->hasMany(FrostForecast::class);
+    }
 }
