@@ -38,11 +38,20 @@ class CropCoefficientTest extends TestCase
         $this->assertEqualsWithDelta(0.845, $kc, 0.0005);
     }
 
-    public function test_very_low_ndvi_does_not_give_a_negative_kc(): void
+    #[DataProvider('lowNdviValues')]
+    public function test_low_ndvi_does_not_give_less_than_kc_ini(float $ndvi): void
     {
-        $kc = (new CropCoefficient)->fromNdvi($this->potato(), 0.05);
+        $kc = (new CropCoefficient)->fromNdvi($this->potato(), $ndvi);
 
-        $this->assertSame(0.0, $kc);
+        $this->assertSame(0.50, $kc);
+    }
+
+    public static function lowNdviValues(): array
+    {
+        return [
+            'bare soil' => [0.05],
+            'very small plants' => [0.20],
+        ];
     }
 
     public function test_high_ndvi_does_not_give_more_than_kc_mid(): void

@@ -8,6 +8,12 @@ namespace App\Services\Irrigation;
  */
 class WaterBalance
 {
+    // Water missing from the soil right after planting or a full irrigation, in mm.
+    // Why 0: farmers irrigate at planting, and FAO-56 (Chapter 8) accepts Dr near 0
+    // after heavy rain or irrigation. We assume the planting irrigation was done.
+    // https://www.fao.org/4/x0490e/x0490e0e.htm
+    public const INITIAL_DR_MM = 0.0;
+
     /**
      * Dr in mm: the water missing from the root zone at the end of the day.
      * Dr = Dr_previous - P - I + ETc_adj (FAO-56 Eq. 85),

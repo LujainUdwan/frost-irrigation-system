@@ -15,17 +15,25 @@ class CropCoefficient
     // FAO-56 Eq. 67, for a semi-arid climate with moderate wind.
     public const ALFALFA_TO_GRASS = 1.2;
 
-    // How long we keep using the last image. This is our design decision.
+    // How many days we keep using the last image.
+    // Why 15: clouds can hide the field for some days, but after about two
+    // weeks the crop has changed. This is our design choice, not from a paper.
     public const MAX_NDVI_AGE_DAYS = 15;
 
     /**
-     * Kc = 1.2 * (a * NDVI + b), limited to 0..kc_mid.
+     * Kc = 1.2 * (a * NDVI + b), limited to kc_ini..kc_mid.
+     *
+     * Why not below kc_ini: NDVI sees only the green leaves. Early in the
+     * season most water is lost from the wet soil, so NDVI alone gives a Kc
+     * that is too low (0.10 at NDVI 0.20) and the crop would get too little water.
+     * Sources: kc_ini is from FAO-56 Table 12. Another published NDVI equation
+     * gives 0.4 for bare soil (https://doi.org/10.3390/rs6065815).
      */
     public function fromNdvi(Crop $crop, float $ndvi): float
     {
         $kc = self::ALFALFA_TO_GRASS * ($crop->ndvi_kc_a * $ndvi + $crop->ndvi_kc_b);
 
-        return max(0.0, min($kc, $crop->kc_mid));
+        return max($crop->kc_ini, min($kc, $crop->kc_mid));
     }
 
     /**

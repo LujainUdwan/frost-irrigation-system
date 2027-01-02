@@ -11,8 +11,11 @@ use InvalidArgumentException;
  */
 class RootZone
 {
-    // Root depth on the planting day. This is our assumption.
-    public const INITIAL_ROOT_DEPTH_M = 0.15;
+    // Root depth on the planting day, in m.
+    // Why 0.20: we found no value for potato, so this is an assumption.
+    // It is the same value as the example in FAO-56 Annex 8.
+    // https://www.fao.org/4/X0490E/x0490e0p.htm
+    public const INITIAL_ROOT_DEPTH_M = 0.20;
 
     // FAO-56 Table 22 note: p changes with the daily water use (ETc)
     public const P_CHANGE_PER_MM = 0.04;

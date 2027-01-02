@@ -31,8 +31,8 @@ class RootZoneTest extends TestCase
     public static function rootDepths(): array
     {
         return [
-            'planting day' => [0, 0.15],
-            'roots are growing' => [11, 0.22],
+            'planting day' => [0, 0.20],
+            'roots are growing' => [11, 0.26],
             'end of development stage' => [55, 0.50],
             'end of season' => [130, 0.50],
         ];
