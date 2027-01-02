@@ -13,4 +13,11 @@ class CropWaterUseTest extends TestCase
 
         $this->assertEqualsWithDelta(1.29, $etc, 0.005);
     }
+
+    public function test_a_thirsty_crop_uses_less_water(): void
+    {
+        $etcAdjusted = (new CropWaterUse)->etcAdjusted(0.5, 1.29);
+
+        $this->assertEqualsWithDelta(0.645, $etcAdjusted, 0.0005);
+    }
 }

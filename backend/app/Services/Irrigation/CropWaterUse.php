@@ -14,4 +14,12 @@ class CropWaterUse
     {
         return $kc * $et0Mm;
     }
+
+    /**
+     * ETc_adj = Ks * ETc, in mm per day. A thirsty crop uses less water.
+     */
+    public function etcAdjusted(float $ks, float $etcMm): float
+    {
+        return $ks * $etcMm;
+    }
 }
